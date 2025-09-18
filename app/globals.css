@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color scheme for The Mirror brand */
+  /* Updated background to khaki color #A89D92 from user's swatch */
+  --background: #a89d92; /* Khaki color from user's swatch */
+  /* Updated text colors to charcoal brown for better contrast against warm gray background */
+  --foreground: oklch(0.18 0.02 45); /* #2d2520 rich charcoal brown */
+  /* Updated card to seashell color #F9F0EA */
+  --card: #f9f0ea; /* Seashell color from user's swatch */
+  --card-foreground: oklch(0.18 0.02 45); /* #2d2520 charcoal brown */
+  /* Updated popover to match card color */
+  --popover: #f9f0ea; /* Seashell color to match cards */
+  --popover-foreground: oklch(0.18 0.02 45); /* #2d2520 charcoal brown */
+  /* Updated primary color to Van Dyke brown #4C392D */
+  --primary: #4c392d; /* Van Dyke brown from user's swatch */
+  --primary-foreground: oklch(0.98 0.01 85); /* #faf9f7 */
+  --secondary: oklch(0.75 0.02 85); /* #c4b5a0 warm beige/taupe */
+  --secondary-foreground: oklch(0.18 0.02 45); /* #2d2520 charcoal brown */
+  --muted: oklch(0.58 0.01 85); /* #8f8379 darker muted for contrast */
+  --muted-foreground: oklch(0.25 0.02 45); /* #3d342e slightly lighter charcoal brown for muted text */
+  --accent: oklch(0.72 0.02 85); /* #b8ab9c lighter warm beige */
+  --accent-foreground: oklch(0.18 0.02 45); /* #2d2520 charcoal brown */
+  --destructive: oklch(0.55 0.22 25); /* #dc2626 red for errors */
+  --destructive-foreground: oklch(0.98 0.01 85); /* #faf9f7 */
+  --border: oklch(0.55 0.01 85); /* #857a6f warm border */
+  --input: oklch(0.68 0.01 85); /* #a89a8d */
+  --ring: oklch(0.15 0.005 85 / 0.3); /* warm charcoal ring */
+  /* Keep colors only for specific accent elements like pills and status indicators */
+  --chart-1: oklch(0.45 0.15 162); /* #059669 emerald for success states */
+  --chart-2: oklch(0.55 0.15 240); /* #3b82f6 blue for info states */
+  --chart-3: oklch(0.55 0.22 25); /* #dc2626 red for warning states */
+  --chart-4: oklch(0.55 0.15 60); /* #f59e0b amber for attention states */
+  --chart-5: oklch(0.45 0.01 85); /* #6b6358 warm grey */
+  --radius: 0.5rem;
+  --sidebar: oklch(0.98 0.01 85);
+  --sidebar-foreground: oklch(0.15 0.005 85);
+  --sidebar-primary: oklch(0.15 0.005 85);
+  --sidebar-primary-foreground: oklch(0.98 0.01 85);
+  --sidebar-accent: oklch(0.85 0.02 85);
+  --sidebar-accent-foreground: oklch(0.15 0.005 85);
+  --sidebar-border: oklch(0.88 0.015 85);
+  --sidebar-ring: oklch(0.15 0.005 85 / 0.3);
+}
+
+.dark {
+  /* Dark mode using warm charcoal and light beiges */
+  --background: oklch(0.08 0.005 85); /* #141311 warm dark */
+  --foreground: oklch(0.92 0.015 85); /* #ebe6df warm light beige */
+  /* Keep seashell color for dark mode cards too */
+  --card: #f9f0ea; /* Seashell color works in both light and dark modes */
+  --card-foreground: oklch(0.18 0.02 45); /* #2d2520 charcoal brown for readability */
+  /* Updated popover to match card color in dark mode */
+  --popover: #f9f0ea; /* Seashell color */
+  --popover-foreground: oklch(0.18 0.02 45); /* #2d2520 charcoal brown */
+  /* Updated primary color to Van Dyke brown for dark mode too */
+  --primary: #4c392d; /* Van Dyke brown from user's swatch */
+  --primary-foreground: oklch(0.92 0.015 85); /* #ebe6df */
+  --secondary: oklch(0.25 0.01 85); /* #3d3a35 warm dark grey */
+  --secondary-foreground: oklch(0.92 0.015 85); /* #ebe6df */
+  --muted: oklch(0.18 0.005 85); /* #2e2c28 warm muted dark */
+  --muted-foreground: oklch(0.65 0.015 85); /* #a39a8d warm medium beige */
+  --accent: oklch(0.22 0.01 85); /* #38352f warm accent dark */
+  --accent-foreground: oklch(0.92 0.015 85); /* #ebe6df */
+  --destructive: oklch(0.55 0.22 25); /* #dc2626 */
+  --destructive-foreground: oklch(0.92 0.015 85); /* #ebe6df */
+  --border: oklch(0.25 0.01 85); /* #3d3a35 warm border */
+  --input: oklch(0.18 0.005 85); /* #2e2c28 */
+  --ring: oklch(0.65 0.015 85 / 0.3); /* warm beige ring */
+  /* Keep same colored accents for dark mode */
+  --chart-1: oklch(0.55 0.15 162); /* emerald */
+  --chart-2: oklch(0.65 0.15 240); /* blue */
+  --chart-3: oklch(0.65 0.22 25); /* red */
+  --chart-4: oklch(0.65 0.15 60); /* amber */
+  --chart-5: oklch(0.65 0.015 85); /* warm beige */
+  --sidebar: oklch(0.12 0.005 85);
+  --sidebar-foreground: oklch(0.92 0.015 85);
+  --sidebar-primary: oklch(0.92 0.015 85);
+  --sidebar-primary-foreground: oklch(0.08 0.005 85);
+  --sidebar-accent: oklch(0.22 0.01 85);
+  --sidebar-accent-foreground: oklch(0.92 0.015 85);
+  --sidebar-border: oklch(0.25 0.01 85);
+  --sidebar-ring: oklch(0.65 0.015 85 / 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Added global card styling for glass/blur effect */
+  .card {
+    @apply backdrop-blur-sm;
+  }
+}
